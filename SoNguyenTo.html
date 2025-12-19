@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Tìm Số Nguyên Tố</title>
+</head>
+<body>
+<h2>Tìm Số Nguyên Tố</h2>
+<input type="number" id="so" placeholder="Nhập số"/>
+<button onclick="check()">Check</button>
+<p id="result"></p>
+<script>
+    function check() {
+        let n = document.getElementById("so").value;
+        if (n == "") {
+            document.getElementById("result").innerHTML = "Vui lòng nhập số ";
+            return;
+        }
+        n = parseInt(n);
+        if (n <= 1) {
+            document.getElementById("result").innerHTML = n + " " + "Không Phải Số Nguyên Tố";
+            return;
+        }
+        let laSoNguyenTo = true;
+        for (i = 2 ; i < n; i++) {
+            if (n % i === 0) {
+                laSoNguyenTo = false;
+            }
+        }
+        if (laSoNguyenTo) {
+            document.getElementById("result").innerHTML = n + " " + "Là Số Nguyên Tố"
+        } else {
+            document.getElementById("result").innerHTML = n + " " + "Không Phải Số Nguyên Tố"
+        }
+
+    }
+</script>
+</body>
+</html>
