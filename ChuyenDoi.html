@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Chuyển đổi Foot và Meter</title>
+</head>
+<body>
+
+<h2>Chuyển Đổi Giữa Foot và Meter</h2>
+
+<input type="text" id="Foot" placeholder="Nhập Số Foot" />
+<input type="text" id="Meter" placeholder="Nhập Số Meter" />
+<button onclick="tinh()">Tính</button>
+
+<p id="result"></p>
+
+<script>
+    function tinh() {
+        let f = document.getElementById("Foot").value;
+        let m = document.getElementById("Meter").value;
+
+        // Nếu cả hai ô đều trống
+        if (f === "" && m === "") {
+            document.getElementById("result").innerHTML = "Vui lòng nhập số";
+            return;
+        }
+
+        // Nếu nhập Foot, không nhập Meter
+        if (f !== "" && m === "") {
+            f = parseFloat(f); // ép chuỗi thành số
+            let meter = 0.305 * f; // công thức đổi
+            document.getElementById("result").innerHTML =
+                f + " foot = " + meter + " meter";
+            return;
+        }
+
+        // Nếu nhập Meter, không nhập Foot
+        if (m !== "" && f === "") {
+            m = parseFloat(m); // ép chuỗi thành số
+            let foot = 3.279 * m; // công thức đổi
+            document.getElementById("result").innerHTML =
+                m + " meter = " + foot + " foot";
+            return;
+        }
+
+        // Nếu nhập cả hai ô
+        document.getElementById("result").innerHTML =
+            "Chỉ nhập 1 giá trị thôi";
+    }
+</script>
+
+</body>
+</html>
